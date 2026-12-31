@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020"><title>TikTok LIVE Room</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c18;--panel:#17172a;--panel2:#202039;--pink:#ff3b8d;--cyan:#27d9e8;--gold:#ffd166;--muted:#aaaac2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#28204b 0,transparent 35%),var(--bg);color:#fff;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px);border-bottom:1px solid #ffffff18;background:#0c0c18cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font-weight:900;font-size:20px;letter-spacing:.2px}.brand span{color:var(--pink)}.live{border:1px solid #ff3b8d66;background:#ff3b8d1c;color:#ff7eae;padding:6px 12px;border-radius:99px;font-weight:800;font-size:12px}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.hero{padding:24px 0 18px}.eyebrow{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,46px);margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.panel{background:linear-gradient(145deg,#1b1b32,#141426);border:1px solid #ffffff12;border-radius:18px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel h2{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.wheel-wrap{display:grid;place-items:center;padding:12px}.wheel{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;border:9px solid #fff;box-shadow:0 0 0 5px #ff3b8d55,0 10px 40px #0008;background:conic-gradient(#ff3b8d 0 45deg,#6b5cff 45deg 90deg,#27b8c9 90deg 135deg,#f5a623 135deg 180deg,#ed5c75 180deg 225deg,#4eaa78 225deg 270deg,#a65be8 270deg 315deg,#e4b83f 315deg 360deg);display:grid;place-items:center;position:relative;transition:transform 4s cubic-bezier(.12,.7,.12,1)}.wheel:after{content:"🎁";font-size:38px;background:#151528;border:5px solid white;border-radius:50%;width:72px;height:72px;display:grid;place-items:center}.pointer{font-size:30px;position:absolute;top:-14px;z-index:1;filter:drop-shadow(0 2px 2px #000)}
+button{border:0;border-radius:12px;padding:11px 16px;font:700 14px system-ui;cursor:pointer;background:linear-gradient(100deg,var(--pink),#a64dff);color:white}button.secondary{background:#30304a;border:1px solid #ffffff1c}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.result{min-height:28px;text-align:center;color:var(--gold);font-weight:800;margin-top:10px}
+.quiz-options{display:grid;gap:9px;margin:14px 0}.quiz-options button{text-align:left;background:#292943;border:1px solid #ffffff12}.quiz-options button.correct{background:#155d49}.quiz-options button.wrong{background:#702b48}
+.mission{margin-top:16px}.bar{height:12px;background:#30304a;border-radius:99px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .3s}.mission-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hint{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#77778f;font-size:12px;padding:28px 10px}
+.overlay-mode header,.overlay-mode .hero,.overlay-mode .stats,.overlay-mode footer{display:none}.overlay-mode main{margin:0;max-width:none}.overlay-mode .grid{grid-template-columns:1fr}.overlay-mode .panel{background:#111827dd}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}header{padding:14px 18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎮 TikTok <span>LIVE</span> Room</div><div class="live">● LIVE ACTIVITY ROOM</div></header>
+<main>
+<section class="hero"><div class="eyebrow">INTERACTIVE STREAMING PLAYGROUND</div><h1>คืนนี้… มาเล่นเกมด้วยกัน! ✨</h1><p>ห้องกิจกรรมสำหรับสร้างสีสันระหว่างไลฟ์ เลือกเกม หมุนวงล้อ ตอบคำถาม และชวนทุกคนช่วยกันทำภารกิจ</p></section>
+<section class="stats"><div class="stat"><small>ผู้เล่นในห้อง (ทดลอง)</small><strong id="players">24 คน</strong></div><div class="stat"><small>คะแนนภารกิจ</small><strong id="score">35 / 100</strong></div><div class="stat"><small>ผู้ชนะล่าสุด</small><strong id="winner">ยังไม่มี</strong></div></section>
+<section class="grid">
+<div class="panel"><h2>🎡 วงล้อสุ่มผู้โชคดี</h2><p class="sub">กดหมุนเพื่อสุ่มรางวัลหรือชื่อผู้ร่วมกิจกรรม</p><div class="wheel-wrap"><div class="pointer">▼</div><div class="wheel" id="wheel"></div></div><div class="actions"><button id="spin">หมุนวงล้อ!</button><button class="secondary" id="resetWheel">เริ่มใหม่</button></div><div class="result" id="wheelResult" aria-live="polite">พร้อมลุ้นแล้วหรือยัง?</div></div>
+<div class="panel"><h2>🧠 คำถามประจำไลฟ์</h2><p class="sub">ตอบให้ถูกเพื่อเก็บคะแนน</p><strong id="question">สัตว์ชนิดใดเป็นสัตว์เลี้ยงลูกด้วยนมที่บินได้?</strong><div class="quiz-options" id="options"><button data-answer="0">🦅 นกอินทรี</button><button data-answer="1">🦇 ค้างคาว</button><button data-answer="2">🦋 ผีเสื้อ</button></div><div class="result" id="quizResult" aria-live="polite"></div><button class="secondary" id="nextQuestion">คำถามถัดไป</button></div>
+</section>
+<section class="panel mission"><div class="mission-row"><div><h2>🤝 ภารกิจรวมพลังคนดู</h2><p class="sub">ช่วยกันสะสมแต้มให้ครบ 100 คะแนน!</p></div><strong id="missionPercent">35%</strong></div><div class="bar"><span id="missionBar"></span></div><div class="mission-row"><span class="hint">ตัวอย่างกิจกรรมจำลอง — กดเพิ่มแต้มเพื่อทดสอบ</span><button id="addPoint">+ เพิ่ม 5 คะแนน</button></div><div class="hint" id="missionMessage" style="margin-top:10px">อีกนิดเดียวก็สำเร็จแล้ว!</div></section>
+<p class="hint" style="margin:16px 4px">โหมด OBS: เติม <code>?overlay=1</code> ต่อท้าย URL เพื่อแสดงเฉพาะพื้นที่กิจกรรม</p>
+</main><footer>TikTok LIVE Room · Prototype V1 · กิจกรรมในหน้านี้เป็นข้อมูลจำลอง ยังไม่ได้เชื่อมต่อ TikTok LIVE</footer>
+<script>
+const prizes=['ดาวเด่นคืนนี้','หัวใจรัวๆ','ผู้โชคดี','เลือกเพลง','รอบโบนัส','สุดยอดแฟน'];let spinning=false,score=35,q=0;
+const questions=[{q:'สัตว์ชนิดใดเป็นสัตว์เลี้ยงลูกด้วยนมที่บินได้?',a:['🦅 นกอินทรี','🦇 ค้างคาว','🦋 ผีเสื้อ'],c:1,why:'ค้างคาวเป็นสัตว์เลี้ยงลูกด้วยนมที่บินได้จริง'},{q:'หนึ่งชั่วโมงมีกี่นาที?',a:['30 นาที','60 นาที','100 นาที'],c:1,why:'หนึ่งชั่วโมงมี 60 นาที'},{q:'ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์ที่สุด?',a:['โลก','ดาวศุกร์','ดาวพุธ'],c:2,why:'ดาวพุธเป็นดาวเคราะห์ที่อยู่ใกล้ดวงอาทิตย์ที่สุด'}];
+const wheel=document.getElementById('wheel'),spin=document.getElementById('spin');
+spin.onclick=()=>{if(spinning)return;spinning=true;spin.disabled=true;const idx=Math.floor(Math.random()*prizes.length);wheel.style.transform='rotate('+(1800+Math.random()*360+idx*60)+'deg)';setTimeout(()=>{const winner=prizes[idx];document.getElementById('wheelResult').textContent='🎉 ผลที่สุ่มได้: '+winner;document.getElementById('winner').textContent=winner;spinning=false;spin.disabled=false},4100)};
+document.getElementById('resetWheel').onclick=()=>{if(spinning)return;wheel.style.transform='rotate(0deg)';document.getElementById('wheelResult').textContent='พร้อมลุ้นแล้วหรือยัง?'};
+function renderQuestion(){const x=questions[q%questions.length];document.getElementById('question').textContent=x.q;document.getElementById('quizResult').textContent='';document.getElementById('options').innerHTML=x.a.map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join('');document.querySelectorAll('#options button').forEach(b=>b.onclick=()=>{if(document.getElementById('quizResult').textContent)return;const ok=Number(b.dataset.answer)===x.c;b.classList.add(ok?'correct':'wrong');document.getElementById('quizResult').textContent=(ok?'✅ ถูกต้อง! ':'💡 เฉลย: ')+x.why;if(ok){score=Math.min(100,score+5);updateScore()}})}
+document.getElementById('nextQuestion').onclick=()=>{q++;renderQuestion()};renderQuestion();
+function updateScore(){document.getElementById('score').textContent=score+' / 100';document.getElementById('missionPercent').textContent=score+'%';document.getElementById('missionBar').style.width=score+'%';document.getElementById('missionMessage').textContent=score>=100?'🎊 ภารกิจสำเร็จ! ทุกคนเก่งมาก':'อีก '+(100-score)+' คะแนน ภารกิจจะสำเร็จ!'}
+document.getElementById('addPoint').onclick=()=>{score=Math.min(100,score+5);updateScore()};updateScore();
+if(new URLSearchParams(location.search).get('overlay')==='1')document.body.classList.add('overlay-mode');
+</script></body></html>
